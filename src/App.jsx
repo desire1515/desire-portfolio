@@ -44,7 +44,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <Navbar theme={theme} setTheme={setTheme} />
+      <Navbar key={location.pathname} theme={theme} setTheme={setTheme} />
       <main className="page-content">
         <AppErrorBoundary key={location.pathname}>
           <Routes>

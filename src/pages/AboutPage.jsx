@@ -1,5 +1,6 @@
-import { ArrowUpRight, Briefcase, GraduationCap, MapPin, Shield, Sparkles } from 'lucide-react';
-import { contactEmail, contactFallbackMessage } from '../contact';
+import { MapPin, Shield, Sparkles } from 'lucide-react';
+import ProfileCard from '../components/ProfileCard';
+import { mailtoContactUrl, portfolioEmail } from '../contact';
 
 const skills = {
   Programming: ['Python', 'JavaScript', 'Java', 'C'],
@@ -13,16 +14,7 @@ const skills = {
 function AboutPage() {
   return (
     <section className="container section-spacing about-page">
-      <div className="about-intro reveal-card">
-        <div>
-          <span className="kicker">About me</span>
-          <h1>Developer with a security-first mindset.</h1>
-        </div>
-
-        <p>
-          I am a software developer focused on building useful digital products with strong attention to security, quality and user value. My interests span software engineering, cybersecurity, secure design and practical problem-solving across web, system and data-driven applications.
-        </p>
-      </div>
+      <ProfileCard />
 
       <div className="about-grid">
         <div className="info-panel reveal-card">
@@ -70,14 +62,6 @@ function AboutPage() {
 
       <div className="about-details reveal-card">
         <div className="detail-item">
-          <GraduationCap size={18} />
-          <div>
-            <span className="detail-label">Education</span>
-            <strong>BSc Computer Science</strong>
-          </div>
-        </div>
-
-        <div className="detail-item">
           <MapPin size={18} />
           <div>
             <span className="detail-label">Location</span>
@@ -86,26 +70,10 @@ function AboutPage() {
         </div>
 
         <div className="detail-item">
-          <Briefcase size={18} />
-          <div>
-            <span className="detail-label">GitHub</span>
-            <a href="https://github.com/" target="_blank" rel="noreferrer noopener">
-              GitHub profile <ArrowUpRight size={14} />
-            </a>
-          </div>
-        </div>
-
-        <div className="detail-item">
           <Sparkles size={18} />
           <div>
             <span className="detail-label">Email</span>
-            <a
-              href={contactEmail ? `mailto:${contactEmail}` : undefined}
-              aria-disabled={!contactEmail}
-              title={!contactEmail ? contactFallbackMessage : undefined}
-            >
-              {contactEmail || contactFallbackMessage}
-            </a>
+            <a href={mailtoContactUrl}>{portfolioEmail}</a>
           </div>
         </div>
       </div>

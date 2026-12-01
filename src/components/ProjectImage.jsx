@@ -1,17 +1,5 @@
 import { useState } from 'react';
-
-function getProjectImageSrc(image) {
-  if (typeof image !== 'string' || !image.trim()) {
-    return null;
-  }
-
-  const imagePath = image.trim().replace(/^\/+/, '');
-  if (!imagePath.startsWith('images/') || imagePath.split('/').includes('..')) {
-    return null;
-  }
-
-  return `${import.meta.env.BASE_URL}${imagePath}`;
-}
+import { getProjectImageSrc } from '../utils/projectImage';
 
 function ProjectImage({ project, className = '', showStatus = false, alt }) {
   const imageSrc = getProjectImageSrc(project.image);

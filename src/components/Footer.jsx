@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
-import { contactEmail, contactFallbackMessage } from '../contact';
+import { mailtoContactUrl } from '../contact';
 
 function Footer() {
   return (
@@ -37,12 +37,8 @@ function Footer() {
             <FaLinkedin size={16} aria-hidden="true" focusable="false" />
             LinkedIn
           </a>
-          <a
-            href={contactEmail ? `mailto:${contactEmail}` : undefined}
-            aria-disabled={!contactEmail}
-            title={!contactEmail ? contactFallbackMessage : undefined}
-          >
-            {contactEmail ? <>Contact <ArrowUpRight size={16} /></> : contactFallbackMessage}
+          <a href={mailtoContactUrl} aria-label="Email Desire Chimtsitsi">
+            Contact <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       </div>

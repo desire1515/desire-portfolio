@@ -2,7 +2,32 @@ import { ArrowRight, Code2, Cpu, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
 import ProjectCard from '../components/ProjectCard';
-import { contactEmail, contactFallbackMessage } from '../contact';
+import HeroAvatar from '../components/HeroAvatar';
+import DeveloperCode from '../components/DeveloperCode';
+import { gmailComposeUrl, mailtoContactUrl } from '../contact';
+
+function handleContactClick(event) {
+  if (
+    event.defaultPrevented ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+
+  const composeWindow = window.open(gmailComposeUrl, '_blank');
+
+  if (!composeWindow) {
+    window.location.href = mailtoContactUrl;
+    return;
+  }
+
+  composeWindow.opener = null;
+}
 
 const expertise = [
   {
@@ -42,15 +67,7 @@ function HomePage() {
             <Link to="/projects" className="button primary">
               Explore My Projects
             </Link>
-            <a
-              href={contactEmail ? `mailto:${contactEmail}` : undefined}
-              className="button secondary"
-              role="link"
-              aria-disabled={!contactEmail}
-              tabIndex={contactEmail ? undefined : 0}
-              title={!contactEmail ? contactFallbackMessage : undefined}
-              aria-label={!contactEmail ? contactFallbackMessage : undefined}
-            >
+            <a href={mailtoContactUrl} className="button secondary">
               Contact Me
             </a>
             <a href="https://github.com/desire1515" target="_blank" rel="noreferrer noopener" className="button tertiary">
@@ -59,22 +76,21 @@ function HomePage() {
           </div>
         </div>
 
-        <div className="hero-visual" aria-hidden="true">
+        <div className="hero-visual">
+          <HeroAvatar />
+
           <div className="mesh-panel">
-            <div className="orb orb-one" />
-            <div className="orb orb-two" />
-            <div className="orb orb-three" />
+            <div className="orb orb-one" aria-hidden="true" />
+            <div className="orb orb-two" aria-hidden="true" />
+            <div className="orb orb-three" aria-hidden="true" />
             <div className="screen-window">
-              <div className="window-header">
+              <div className="window-header" aria-hidden="true">
                 <span className="window-circle" />
                 <span className="window-circle" />
                 <span className="window-circle" />
               </div>
               <div className="window-body">
-                <div className="code-line short" />
-                <div className="code-line" />
-                <div className="code-line medium" />
-                <div className="code-line short accent" />
+                <DeveloperCode />
               </div>
             </div>
           </div>
@@ -119,13 +135,11 @@ function HomePage() {
           <h2>Need a secure, thoughtful digital product?</h2>
         </div>
         <a
-          href={contactEmail ? `mailto:${contactEmail}` : undefined}
+          href={mailtoContactUrl}
           className="button primary"
-          role="link"
-          aria-disabled={!contactEmail}
-          tabIndex={contactEmail ? undefined : 0}
-          title={!contactEmail ? contactFallbackMessage : undefined}
-          aria-label={!contactEmail ? contactFallbackMessage : undefined}
+          onClick={handleContactClick}
+          title="Opens Gmail compose in a new tab"
+          aria-label="Start a conversation by email with Desire Chimtsitsi; opens Gmail compose in a new tab"
         >
           Start a conversation <ArrowRight size={18} />
         </a>

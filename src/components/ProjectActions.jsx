@@ -31,7 +31,7 @@ function ProjectActions({ project, showDetails = true, className = '' }) {
     <div className={`project-actions ${className}`}>
       {showDetails && (
         <Link to={`/projects/${project.id}`} className="project-details-link">
-          Project details <ArrowRight size={16} />
+          Read case study <ArrowRight size={16} />
         </Link>
       )}
       {github && (
